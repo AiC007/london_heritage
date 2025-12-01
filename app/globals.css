@@ -1,26 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fdfcfa;
+  --foreground: #2a2a2a;
+
+  /* Heritage Color Palette */
+  --heritage-green: #2d4a3e;
+  --heritage-green-light: #3d5f4f;
+  --heritage-green-dark: #1d3329;
+
+  --charcoal: #2a2a2a;
+  --charcoal-light: #4a4a4a;
+  --slate: #64748b;
+
+  --cream: #fdfcfa;
+  --warm-white: #f8f7f4;
+  --off-white: #f5f4f0;
+
+  --brass: #b8956a;
+  --gold: #d4af37;
+  --brass-light: #d4c5a9;
+
+  --accent-red: #8b4a47;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-heritage-green: var(--heritage-green);
+  --color-heritage-green-light: var(--heritage-green-light);
+  --color-heritage-green-dark: var(--heritage-green-dark);
+
+  --color-charcoal: var(--charcoal);
+  --color-charcoal-light: var(--charcoal-light);
+  --color-slate: var(--slate);
+
+  --color-cream: var(--cream);
+  --color-warm-white: var(--warm-white);
+  --color-off-white: var(--off-white);
+
+  --color-brass: var(--brass);
+  --color-gold: var(--gold);
+  --color-brass-light: var(--brass-light);
+
+  --color-accent-red: var(--accent-red);
+
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #1d3329;
+    --foreground: #fdfcfa;
   }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--charcoal);
+}
+
+/* Smooth scrolling for anchor links */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus styles for accessibility */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--heritage-green);
+  outline-offset: 2px;
 }
