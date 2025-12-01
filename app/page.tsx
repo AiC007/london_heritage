@@ -40,6 +40,25 @@ export default function Home() {
     { name: 'Home', url: '/' },
   ];
 
+  const differentiators = [
+    {
+      title: 'Conservation expertise',
+      description: 'Listed-building compliant methodology with RBKC, Westminster and English Heritage liaison as standard.',
+    },
+    {
+      title: 'Traditional techniques',
+      description: 'Lime plaster, stone repairs, French polishing and hand-blocked wallpapers applied by master craft teams.',
+    },
+    {
+      title: 'Insured & accredited',
+      description: 'DBS-checked site teams, £10m public liability insurance and Checkatrade-reviewed project logs.',
+    },
+    {
+      title: 'Premium finish guarantee',
+      description: 'Farrow & Ball, Little Greene and Keim mineral systems specified with samples, swatches and mock-ups.',
+    },
+  ];
+
   return (
     <>
       <JsonLd
@@ -71,172 +90,145 @@ export default function Home() {
       />
 
       {/* Introduction */}
-      <Section padding="lg" background="default">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="font-serif text-3xl md:text-4xl font-bold text-charcoal mb-6">
-            Expert Decorators for Period & Listed Properties
+      <Section padding="lg" background="default" className="border-none">
+        <div className="max-w-5xl mx-auto text-center space-y-6">
+          <div className="flex justify-center">
+            <span className="inline-flex items-center gap-2 rounded-full border border-parchment px-4 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-slate">
+              Chelsea • Est. 2003
+            </span>
+          </div>
+          <h2 className="font-serif text-3xl md:text-4xl font-bold text-charcoal text-balance">
+            Expert decorators safeguarding London&rsquo;s period and listed properties
           </h2>
-          <p className="text-lg text-charcoal-light leading-relaxed mb-6">
-            London Heritage Decorating specialises in the restoration and decoration of period properties throughout London.
-            With over two decades of experience, we understand the unique requirements of Victorian, Georgian, and Edwardian
-            buildings, working sensitively with conservation officers and heritage regulations.
+          <p className="text-lg text-charcoal-light leading-relaxed">
+            London Heritage Decorating specialises in the restoration of Victorian, Georgian, and Edwardian buildings across the capital.
+            Our conservation-focused teams collaborate with planners and custodians to honour original detailing while delivering modern performance.
           </p>
           <p className="text-lg text-charcoal-light leading-relaxed">
-            From our base in Chelsea, we serve property owners across London's most prestigious areas, delivering
-            exceptional craftsmanship that respects architectural heritage while meeting modern standards.
+            From Chelsea townhouses to Belgravia terraces, we balance provenance with pragmatic project delivery, pairing heritage materials with contemporary scheduling and documentation.
           </p>
+
+          <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
+            {[
+              { value: '20+', label: 'Years conserving period architecture' },
+              { value: '127', label: 'Checkatrade reviews averaging 5.0' },
+              { value: 'RBKC', label: 'Approved & insured for listed works' },
+            ].map((stat) => (
+              <div key={stat.label} className="rounded-3xl border border-white/60 bg-white/80 px-6 py-5 shadow-md shadow-black/5">
+                <p className="font-serif text-3xl text-heritage-green">{stat.value}</p>
+                <p className="mt-1 text-xs uppercase tracking-[0.3em] text-slate">{stat.label}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </Section>
 
       {/* Heritage Services */}
       <Section padding="lg" background="warm">
-        <div className="text-center mb-12">
-          <h2 className="font-serif text-3xl md:text-4xl font-bold text-charcoal mb-4">
-            Our Heritage Restoration Services
+        <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
+          <p className="inline-flex items-center gap-2 rounded-full border border-parchment px-4 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-slate">
+            Conservation studio
+          </p>
+          <h2 className="font-serif text-3xl md:text-4xl font-bold text-charcoal text-balance">
+            Specialist heritage restoration services delivered end-to-end
           </h2>
-          <p className="text-lg text-charcoal-light max-w-3xl mx-auto">
-            Specialist decorating and restoration services for period properties, using traditional techniques
-            and conservation-approved materials.
+          <p className="text-lg text-charcoal-light">
+            Traditional craft meets contemporary project management. Every specification is documented with conservation officers in mind.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
           {services.map((service) => (
-            <ServiceCard key={service.id} service={service} variant={service.featured ? 'featured' : 'default'} />
+            <ServiceCard
+              key={service.id}
+              service={service}
+              variant={service.featured ? 'featured' : 'default'}
+            />
           ))}
         </div>
 
-        <div className="text-center">
-          <Button href="/services" variant="outline" size="lg">
-            View All Services
-          </Button>
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 rounded-3xl border border-parchment/80 bg-cream/60 px-6 py-6 shadow-inner shadow-white">
+          <p className="text-sm text-charcoal-light">
+            Detailed scopes, lime and mineral paint schedules, drone inspections & phased programme planning available on request.
+          </p>
+          <div className="flex gap-3">
+            <Button href="/services" variant="outline">
+              View services
+            </Button>
+            <Button href="/get-free-quote" variant="primary">
+              Book survey
+            </Button>
+          </div>
         </div>
       </Section>
 
       {/* Why Choose Us */}
       <Section padding="lg" background="default">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div>
-            <h2 className="font-serif text-3xl md:text-4xl font-bold text-charcoal mb-6">
-              Why Choose London Heritage Decorating
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_380px] items-stretch">
+          <div className="space-y-6">
+            <p className="inline-flex items-center gap-2 rounded-full border border-parchment px-4 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-slate">
+              Why choose us
+            </p>
+            <h2 className="font-serif text-3xl md:text-4xl font-bold text-charcoal">
+              Conservation methodology, transparent programme, impeccable finishes
             </h2>
-            <div className="space-y-6">
-              <div className="flex gap-4">
-                <div className="flex-shrink-0 w-12 h-12 bg-heritage-green/10 rounded-lg flex items-center justify-center">
-                  <svg className="w-6 h-6 text-heritage-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
+            <p className="text-charcoal-light text-lg">
+              Our London studio combines heritage craftspeople with digital reporting, ensuring every phase is documented for conservation officers and homeowners alike.
+            </p>
+            <div className="grid gap-4 md:grid-cols-2">
+              {differentiators.map((item, index) => (
+                <div key={item.title} className="rounded-3xl border border-white/60 bg-white/80 p-5 shadow-inner shadow-white/40">
+                  <div className="flex items-center gap-3 mb-3">
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-heritage-green/10 text-heritage-green font-semibold">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <h3 className="font-serif text-lg font-semibold text-charcoal">{item.title}</h3>
+                  </div>
+                  <p className="text-sm text-charcoal-light">{item.description}</p>
                 </div>
-                <div>
-                  <h3 className="font-serif text-xl font-semibold text-charcoal mb-2">
-                    Conservation Expertise
-                  </h3>
-                  <p className="text-charcoal-light">
-                    Extensive experience working with listed buildings and conservation areas, including RBKC compliance and heritage regulations.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex gap-4">
-                <div className="flex-shrink-0 w-12 h-12 bg-heritage-green/10 rounded-lg flex items-center justify-center">
-                  <svg className="w-6 h-6 text-heritage-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
-                  </svg>
-                </div>
-                <div>
-                  <h3 className="font-serif text-xl font-semibold text-charcoal mb-2">
-                    Traditional Techniques
-                  </h3>
-                  <p className="text-charcoal-light">
-                    Skilled in heritage methods including lime plaster, French polishing, and period-accurate paint application.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex gap-4">
-                <div className="flex-shrink-0 w-12 h-12 bg-heritage-green/10 rounded-lg flex items-center justify-center">
-                  <svg className="w-6 h-6 text-heritage-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                  </svg>
-                </div>
-                <div>
-                  <h3 className="font-serif text-xl font-semibold text-charcoal mb-2">
-                    Fully Insured & Vetted
-                  </h3>
-                  <p className="text-charcoal-light">
-                    Comprehensive public liability insurance, DBS-checked team members, and Checkatrade approved with excellent reviews.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex gap-4">
-                <div className="flex-shrink-0 w-12 h-12 bg-heritage-green/10 rounded-lg flex items-center justify-center">
-                  <svg className="w-6 h-6 text-heritage-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-                  </svg>
-                </div>
-                <div>
-                  <h3 className="font-serif text-xl font-semibold text-charcoal mb-2">
-                    Premium Finish Guarantee
-                  </h3>
-                  <p className="text-charcoal-light">
-                    We guarantee exceptional results using only the finest materials from heritage specialists like Farrow & Ball and Little Greene.
-                  </p>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
 
-          <div className="bg-heritage-green rounded-2xl p-8 text-cream">
-            <h3 className="font-serif text-2xl font-bold mb-6">
-              Get Your Free Heritage Survey
-            </h3>
-            <p className="text-cream/90 mb-6">
-              We offer complimentary site surveys for all heritage and period properties. Our specialists will assess
-              your project requirements and provide expert recommendations.
-            </p>
-            <ul className="space-y-3 mb-8">
-              <li className="flex items-start gap-3">
-                <svg className="w-6 h-6 text-brass flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                </svg>
-                <span>No obligation consultation</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <svg className="w-6 h-6 text-brass flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                </svg>
-                <span>Detailed written quotation</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <svg className="w-6 h-6 text-brass flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                </svg>
-                <span>Heritage compliance advice</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <svg className="w-6 h-6 text-brass flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                </svg>
-                <span>Material & color recommendations</span>
-              </li>
-            </ul>
-            <Button href="/get-free-quote" variant="secondary" size="lg" className="w-full">
-              Request Free Survey
-            </Button>
+          <div className="soft-card relative overflow-hidden bg-heritage-green text-cream">
+            <div className="absolute inset-0 bg-gradient-to-br from-heritage-green-dark via-heritage-green to-heritage-green-light opacity-95"></div>
+            <div className="relative z-10 space-y-6">
+              <div>
+                <p className="text-xs uppercase tracking-[0.4em] text-brass">Site survey</p>
+                <h3 className="mt-3 font-serif text-2xl font-semibold">Free heritage survey & diagnostic report</h3>
+              </div>
+              <ul className="space-y-4 text-sm text-cream/90">
+                {[
+                  'No-obligation consultation with conservation lead',
+                  'Detailed written quotation & phased scheduling',
+                  'Material pairings and colour boards curated in-house',
+                  'Compliance guidance for listed and conservation zones',
+                ].map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <span className="text-brass mt-0.5">◆</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <Button href="/get-free-quote" variant="secondary" size="lg" className="w-full">
+                Request Free Survey
+              </Button>
+            </div>
           </div>
         </div>
       </Section>
 
       {/* Service Areas - Chelsea Focus */}
       <Section padding="lg" background="warm">
-        <div className="text-center mb-12">
-          <h2 className="font-serif text-3xl md:text-4xl font-bold text-charcoal mb-4">
-            Areas We Serve: Chelsea, Belgravia, Kensington & Beyond
+        <div className="text-center max-w-4xl mx-auto mb-12 space-y-4">
+          <p className="inline-flex items-center gap-2 rounded-full border border-parchment px-4 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-slate">
+            Service areas
+          </p>
+          <h2 className="font-serif text-3xl md:text-4xl font-bold text-charcoal">
+            Chelsea roots, London-wide reach
           </h2>
-          <p className="text-lg text-charcoal-light max-w-3xl mx-auto">
-            Based in Chelsea, we specialise in serving London's most prestigious heritage areas, with deep knowledge
-            of local conservation requirements and period property types.
+          <p className="text-lg text-charcoal-light">
+            Conservation knowledge for Royal Borough of Kensington & Chelsea, Westminster, Camden, Hammersmith & Fulham and beyond.
           </p>
         </div>
 
@@ -246,24 +238,27 @@ export default function Home() {
           ))}
         </div>
 
-        <div className="text-center mt-8">
-          <p className="text-charcoal-light mb-4">
-            Also serving: Mayfair, Notting Hill, Westminster, and surrounding areas.
+        <div className="mt-10 flex flex-col items-center gap-4 text-center">
+          <p className="text-sm text-charcoal-light">
+            Also serving: Mayfair, Notting Hill, Westminster, St James&rsquo;s, Knightsbridge, Hampstead and Dulwich.
           </p>
           <Button href="/chelsea-decorators" variant="primary" size="lg">
-            Discover Our Chelsea Services
+            Discover Chelsea services
           </Button>
         </div>
       </Section>
 
       {/* Featured Projects */}
       <Section padding="lg" background="default">
-        <div className="text-center mb-12">
-          <h2 className="font-serif text-3xl md:text-4xl font-bold text-charcoal mb-4">
-            Featured Projects
+        <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
+          <p className="inline-flex items-center gap-2 rounded-full border border-parchment px-4 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-slate">
+            Case studies
+          </p>
+          <h2 className="font-serif text-3xl md:text-4xl font-bold text-charcoal">
+            Recent heritage restoration commissions
           </h2>
-          <p className="text-lg text-charcoal-light max-w-3xl mx-auto">
-            Recent heritage restoration and decoration projects across London's period properties.
+          <p className="text-lg text-charcoal-light">
+            Georgian, Victorian and Edwardian projects combining conservation-grade materials with discreet modern upgrades.
           </p>
         </div>
 
@@ -275,19 +270,22 @@ export default function Home() {
 
         <div className="text-center mt-12">
           <Button href="/gallery" variant="outline" size="lg">
-            View Full Portfolio
+            View full portfolio
           </Button>
         </div>
       </Section>
 
       {/* Testimonials */}
       <Section padding="lg" background="warm">
-        <div className="text-center mb-12">
-          <h2 className="font-serif text-3xl md:text-4xl font-bold text-charcoal mb-4">
-            What Our Clients Say
+        <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
+          <p className="inline-flex items-center gap-2 rounded-full border border-parchment px-4 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-slate">
+            Testimonials
+          </p>
+          <h2 className="font-serif text-3xl md:text-4xl font-bold text-charcoal">
+            Trusted across Chelsea, Belgravia, Kensington & beyond
           </h2>
-          <p className="text-lg text-charcoal-light max-w-3xl mx-auto">
-            Trusted by homeowners across Chelsea, Belgravia, Kensington, and beyond.
+          <p className="text-lg text-charcoal-light">
+            Client feedback documented via Checkatrade, Houzz and direct references.
           </p>
         </div>
 
@@ -299,30 +297,32 @@ export default function Home() {
 
         <div className="text-center mt-8">
           <p className="text-sm text-slate">
-            Rated 5.0 stars on Checkatrade with over 127 reviews
+            Rated 5.0 stars on Checkatrade with over 127 published reviews
           </p>
         </div>
       </Section>
 
       {/* Final CTA */}
-      <Section padding="lg" background="dark">
-        <div className="text-center max-w-3xl mx-auto">
-          <h2 className="font-serif text-3xl md:text-4xl font-bold mb-6">
-            Ready to Transform Your Period Property?
+      <Section padding="lg" background="dark" className="border-none">
+        <div className="text-center max-w-3xl mx-auto space-y-6">
+          <p className="inline-flex items-center justify-center gap-2 rounded-full border border-white/40 px-4 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-brass">
+            Start your restoration
+          </p>
+          <h2 className="font-serif text-4xl md:text-5xl font-bold text-cream">
+            Ready to transform your period property?
           </h2>
-          <p className="text-xl text-cream/90 mb-8">
-            Contact us today for a free, no-obligation heritage survey and discover how we can restore
-            and enhance your property's unique character.
+          <p className="text-xl text-cream/85">
+            Arrange a complimentary heritage survey. We&rsquo;ll assess substrates, recommend materials and provide a transparent programme.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button href="/get-free-quote" variant="secondary" size="lg">
-              Request Free Survey
+              Request free survey
             </Button>
             <Button
               href={`tel:${SITE_CONFIG.contact.phone.replace(/\s/g, '')}`}
               variant="outline"
               size="lg"
-              className="!text-cream !border-cream hover:!bg-cream hover:!text-heritage-green"
+              className="!border-white !text-cream hover:!bg-cream hover:!text-heritage-green"
             >
               Call {SITE_CONFIG.contact.phone}
             </Button>

@@ -10,42 +10,45 @@ export default function AreaCard({ location }: AreaCardProps) {
 
   return (
     <Link href={href}>
-      <div className="group bg-white rounded-lg p-6 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-warm-white h-full">
-        <div className="flex items-start justify-between mb-4">
-          <div className="w-12 h-12 rounded-full bg-heritage-green/10 flex items-center justify-center group-hover:bg-heritage-green group-hover:scale-110 transition-all">
-            <svg className="w-6 h-6 text-heritage-green group-hover:text-cream transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
+      <article className="group relative h-full rounded-3xl border border-white/60 bg-white/85 p-7 shadow-lg shadow-black/5 transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl">
+        <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-white via-cream to-parchment/50 opacity-70"></div>
+        <div className="relative z-10 flex flex-col h-full">
+          <div className="flex items-start justify-between mb-5">
+            <div className="h-12 w-12 rounded-2xl bg-heritage-green/10 flex items-center justify-center text-heritage-green group-hover:bg-heritage-green group-hover:text-cream transition-all duration-300">
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M12 11a3 3 0 110-6 3 3 0 010 6zm0 0c-4.418 0-8 2.015-8 4.5S7.582 20 12 20s8-2.015 8-4.5S16.418 11 12 11z" />
+              </svg>
+            </div>
+            {location.featured && (
+              <span className="rounded-full border border-brass/50 bg-brass/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-brass">
+                Featured
+              </span>
+            )}
           </div>
-          {location.featured && (
-            <span className="px-2 py-1 bg-brass/10 text-brass text-xs font-semibold rounded">
-              Featured
-            </span>
-          )}
-        </div>
 
-        <h3 className="font-serif text-xl font-semibold text-charcoal mb-2 group-hover:text-heritage-green transition-colors">
-          {location.name}
-        </h3>
-
-        <p className="text-brass text-sm font-medium mb-3">
-          {location.postcodes.join(' · ')}
-        </p>
-
-        {location.description && (
-          <p className="text-charcoal-light text-sm leading-relaxed mb-4">
-            {location.description}
+          <h3 className="font-serif text-2xl font-semibold text-charcoal group-hover:text-heritage-green transition-colors">
+            {location.name}
+          </h3>
+          <p className="mt-1 text-sm font-medium text-brass">
+            {location.postcodes.join(' · ')}
           </p>
-        )}
 
-        <div className="flex items-center text-heritage-green font-semibold text-sm group-hover:translate-x-2 transition-transform pt-4 border-t border-warm-white">
-          View Services
-          <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-          </svg>
+          {location.description && (
+            <p className="mt-4 flex-grow text-sm text-charcoal-light leading-relaxed">
+              {location.description}
+            </p>
+          )}
+
+          <div className="mt-6 flex items-center justify-between border-t border-white/60 pt-4 text-sm font-semibold text-heritage-green">
+            <span>View services</span>
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-heritage-green/40 group-hover:bg-heritage-green group-hover:text-cream transition-all">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </span>
+          </div>
         </div>
-      </div>
+      </article>
     </Link>
   );
 }
